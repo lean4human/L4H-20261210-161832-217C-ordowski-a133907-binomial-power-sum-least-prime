@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161832-217C-ordowski-a133907-binomial-power-sum-least-prime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the least prime $p$ satisfying $\\binom{n+p}{p}\\equiv 1\\pmod{p}$.\n\nOrdowski conjectured that for every $n\\ge 1$, the number $a(n)$ is also the least prime $p$ satisfying\n\n$$\\sum_{k=1}^{n} k^{p-1}\\equiv n\\pmod{p}$$",
+          "title": "Ordowski’s binomial and power-sum least-prime conjecture (OEIS A133907)",
+          "value": "The conjecture characterizes the least prime selected by a binomial congruence using a congruence for a sum of powers."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足 $\\binom{n+p}{p}\\equiv 1\\pmod{p}$ 的最小素数 $p$。\n\nOrdowski 猜想，对每个 $n\\ge 1$，$a(n)$ 也是满足下式的最小素数 $p$。\n\n$$\\sum_{k=1}^{n} k^{p-1}\\equiv n\\pmod{p}$$",
+          "title": "Ordowski 关于二项式系数与幂和的最小素数猜想（OEIS A133907）",
+          "value": "该猜想用幂和同余刻画由二项式系数同余选出的最小素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Ordowski"
+        ],
+        "locator": "A133907, COMMENTS (third comment), signed Thomas Ordowski and dated 29 July 2018. The entry name defines $a(n)$ and OFFSET gives the starting index $1$.",
+        "path": "README.md",
+        "prior_credit": "Hieronymus Fischer contributed the sequence A133907 on 20 October 2007. Thomas Ordowski posed the least-prime power-sum conjecture in the entry on 29 July 2018. Trureturing proves the full conjecture in D5.S3.Arith.Congruence.OrdowskiBinomialPowerSumLeastPrime.result at the cited fixed revision.",
+        "revision": "973be54d15e63b5dcfcabf78eb684c060d5bff28",
+        "sha256": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a"
+      },
+      "state": "preparing",
+      "target_digest": "b73e49c0c3e2065234dfba62de2aa08dbf23c61758188ec5156f1cc845510094"
+    }
+  }
 }
