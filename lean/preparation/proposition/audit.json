@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is included and gives the singleton interval Finset.Icc 1 1. The source domain starts above zero.",
+      "clause": "positive-index",
+      "conclusion": "At every positive index, the consequent asserts that the binomially defined sequence value is least for the power-sum condition.",
+      "definitions": "The first component of the OEIS offset 1,1 sets the sequence start at index one.",
+      "dependencies": "The domain comes from the OEIS offset and is expressed by the natural-number order in Mathlib.",
+      "hypotheses": "The hypothesis 0 < n is equivalent to n ≥ 1 on ℕ. The prime conditions are filters in the two candidate sets.",
+      "nonvacuity": "One and every larger natural number satisfy the hypothesis, so the universal implication has genuine instances.",
+      "quantifiers": "The binder ∀ n : ℕ and the implication cover every strictly positive natural index.",
+      "scope_and_credit": "Hieronymus Fischer contributed the sequence. Thomas Ordowski’s signed third comment supplies the universal conjecture on its indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime two remains eligible. All candidate primes exceed one, so one is a valid canonical remainder modulo p.",
+      "clause": "binomial-minimum",
+      "conclusion": "The natural infimum is the binomially defined value a(n) supplied to the power-sum leastness predicate.",
+      "definitions": "The expression (n + p).choose p has upper argument n+p and lower argument p. For prime p, Nat.ModEq with residue one is equivalent to remainder one.",
+      "dependencies": "Mathlib choose, Nat.ModEq, sInf and natural order express the definition. The pinned proof provides the nonemptiness witness.",
+      "hypotheses": "The same index n is used in both predicates. Primality limits the binomial set to exactly the source candidate moduli.",
+      "nonvacuity": "The fixed proof establishes at lines 58–65 that a prime above n belongs to the binomial set and that the natural infimum is attained.",
+      "quantifiers": "For each positive n, the defining set considers every natural p with the binomial congruence and p.Prime.",
+      "scope_and_credit": "The binomial definition comes from the sequence NAME in Fischer’s entry. The further minimum characterization comes from Ordowski’s comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum has one term at n=1. At p=2 the exponent is one, and the prime restriction excludes zero and one from the moduli.",
+      "clause": "power-sum-membership",
+      "conclusion": "The selected a(n) is prime and the sum of k raised to a(n)−1 from k=1 through n is congruent to n modulo a(n).",
+      "definitions": "Finset.Icc 1 n includes both endpoints. Its summands are natural powers with grouped exponent p−1.",
+      "dependencies": "Mathlib finite intervals, natural powers and natural modular congruence define the candidate set used by IsLeast.",
+      "hypotheses": "The hypothesis is n > 0. Primality and the power-sum congruence are properties to be established for the selected value.",
+      "nonvacuity": "The fixed theorem’s membership component supplies an eligible prime, the value a(n), at every source index.",
+      "quantifiers": "For every positive n, IsLeast requires membership of the specific a(n) selected by the binomial predicate.",
+      "scope_and_credit": "The sum, exponent and residue are those of Ordowski’s first sentence in comment three. The pinned theorem establishes this component at line 66.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict order allows equality at the selected value. The comparison includes every eligible prime starting with two.",
+      "clause": "power-sum-minimality",
+      "conclusion": "The bound a(n) ≤ q gives the least-prime direction. Together with membership it identifies the least qualifying prime with a(n).",
+      "definitions": "IsLeast combines membership with a(n) ≤ q for all eligible q. The specific compared value is the infimum of the binomial set.",
+      "dependencies": "Mathlib IsLeast and natural order supply the leastness condition. The fixed Trureturing result supplies the matching bound at lines 66–68.",
+      "hypotheses": "The index condition is exactly 0 < n. Each compared q lies in the prime power-sum set from the source.",
+      "nonvacuity": "Membership makes the comparison set inhabited, and the bound refers to an attained value at every permitted index.",
+      "quantifiers": "For each positive n, IsLeast compares a(n) with every natural q that is prime and satisfies the power-sum congruence.",
+      "scope_and_credit": "Ordowski’s first sentence asks for the least eligible prime. His next sentence records the resulting lower bound involving A317358.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4792c790b28fa4036d2d9b655f22b326eb06fde5d06ce320afe5bc218fb7a56",
+  "repository": "lean4human/L4H-20261210-161832-217C-ordowski-a133907-binomial-power-sum-least-prime",
+  "reviewer_operation": "site-review-YlxEIpROBRXphfQhleB6ZGtRA3WJU9GtQdsY9xW18JU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME gives the defining binomial minimum, OFFSET 1,1 gives the positive index domain, and the first sentence of the signed third comment gives the power-sum minimum. The four clauses cover the domain, the binomial value, its membership in the power-sum set and its leastness against every eligible prime. The next sentence gives the A317358 consequence. The other comments record a characterization and a special case.",
+  "source_digest": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ is a positive integer, as specified by the OEIS offset. Both minima range over primes.",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the least prime $p$ satisfying $\\binom{n+p}{p}\\equiv 1\\pmod{p}$.",
+      "id": "binomial-minimum",
+      "lean_fragment": "(sInf {p : ℕ | p.Prime ∧ (n + p).choose p ≡ 1 [MOD p]})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ordowski conjectured that for every $n\\ge 1$, the number $a(n)$ is also the least prime $p$ satisfying\n\n$$\\sum_{k=1}^{n} k^{p-1}\\equiv n\\pmod{p}$$",
+      "id": "power-sum-membership",
+      "lean_fragment": "IsLeast {p : ℕ | p.Prime ∧\n      (∑ k ∈ Finset.Icc 1 n, k ^ (p - 1)) ≡ n [MOD p]}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ordowski conjectured that for every $n\\ge 1$, the number $a(n)$ is also the least prime $p$ satisfying\n\n$$\\sum_{k=1}^{n} k^{p-1}\\equiv n\\pmod{p}$$",
+      "id": "power-sum-minimality",
+      "lean_fragment": "IsLeast {p : ℕ | p.Prime ∧\n      (∑ k ∈ Finset.Icc 1 n, k ^ (p - 1)) ≡ n [MOD p]}\n      (sInf {p : ℕ | p.Prime ∧ (n + p).choose p ≡ 1 [MOD p]})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-973be54d15e63b5dcfcabf78eb684c060d5bff28",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target retains the positive domain and requires both membership and minimality for the binomially defined value.",
+      "credit": "Hieronymus Fischer contributed OEIS A133907 in 2007. Thomas Ordowski proposed the conjecture on 29 July 2018. The cited Trureturing theorem proves it for every positive index.",
+      "motivation": "OEIS A133907 selects a least prime through a binomial congruence. Ordowski asked whether a power-sum congruence selects the same prime.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the least prime $p$ satisfying $\\binom{n+p}{p}\\equiv 1\\pmod{p}$.\n\nOrdowski conjectured that for every $n\\ge 1$, the number $a(n)$ is also the least prime $p$ satisfying\n\n$$\\sum_{k=1}^{n} k^{p-1}\\equiv n\\pmod{p}$$",
+      "title": "Ordowski’s binomial and power-sum least-prime conjecture (OEIS A133907)"
+    },
+    "zh": {
+      "contribution": "Lean 保留原文的正整数定义域，将候选集成员关系与对所有候选素数的下界写入最小性。",
+      "credit": "Hieronymus Fischer 于 2007 年贡献数列。Thomas Ordowski 于 2018 年 7 月 29 日提出猜想。所引 Trureturing 定理证明全部正整数下标的情形。",
+      "motivation": "OEIS A133907 用二项式系数同余选出最小素数。Ordowski 猜想幂和同余选出的最小素数与它相同。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足 $\\binom{n+p}{p}\\equiv 1\\pmod{p}$ 的最小素数 $p$。\n\nOrdowski 猜想，对每个 $n\\ge 1$，$a(n)$ 也是满足下式的最小素数 $p$。\n\n$$\\sum_{k=1}^{n} k^{p-1}\\equiv n\\pmod{p}$$",
+      "title": "Ordowski 关于二项式系数与幂和的最小素数猜想（OEIS A133907）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161832-217C-ordowski-a133907-binomial-power-sum-least-prime",
+  "review_scope": {
+    "boundary_cases": "The domain includes n=1 and the prime test admits p=2. The summation interval includes both endpoints.",
+    "correspondence": {
+      "conclusion": "The binomially selected value belongs to the set of primes satisfying the power-sum congruence and is at most every member.",
+      "correspondence": "Unfolding the cited definition a gives the identical natural infimum. The Lean set uses the same inclusive sum, exponent p−1 and right-hand residue n.",
+      "definitions": "The NAME gives the least prime for the binomial coefficient congruence. OFFSET starts the sequence at one. The sum uses every integer k from one through n.",
+      "hypotheses": "The index n is a positive natural number. Both candidate sets impose primality and use the candidate prime as modulus.",
+      "reviewer": "site-review-YlxEIpROBRXphfQhleB6ZGtRA3WJU9GtQdsY9xW18JU",
+      "scope": "The target covers the conjecture in the first sentence for every positive index. The A317358 inequality is its stated consequence, and the comment on the value two gives a special case.",
+      "source_statement": "OEIS A133907, COMMENTS, third comment, first sentence, signed Thomas Ordowski on 29 July 2018. The NAME and OFFSET give the sequence and its domain."
+    },
+    "dependencies": "The frozen target imports Mathlib. The published prior-solution reference records the fixed Trureturing proof of the full target.",
+    "domains": "Indices, summation variables and moduli are natural numbers, with moduli restricted to primes.",
+    "nonvacuity": "The pinned proof supplies a prime above n in the binomial set and proves that the infimum belongs to both candidate sets.",
+    "preparer": "site-publication-973be54d15e63b5dcfcabf78eb684c060d5bff28",
+    "reviewer": "site-review-YlxEIpROBRXphfQhleB6ZGtRA3WJU9GtQdsY9xW18JU",
+    "source_sha256": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a",
+    "target_digest": "b73e49c0c3e2065234dfba62de2aa08dbf23c61758188ec5156f1cc845510094"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "A133907, COMMENTS (third comment), signed Thomas Ordowski and dated 29 July 2018. The entry name defines $a(n)$ and OFFSET gives the starting index $1$.",
+    "path": "README.md",
+    "prior_credit": "Hieronymus Fischer contributed the sequence A133907 on 20 October 2007. Thomas Ordowski posed the least-prime power-sum conjecture in the entry on 29 July 2018. Trureturing proves the full conjecture in D5.S3.Arith.Congruence.OrdowskiBinomialPowerSumLeastPrime.result at the cited fixed revision.",
+    "revision": "973be54d15e63b5dcfcabf78eb684c060d5bff28",
+    "sha256": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a"
+  },
+  "source_digest": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a",
+  "sources": {
+    "README.md": {
+      "sha256": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    IsLeast {p : ℕ | p.Prime ∧\n      (∑ k ∈ Finset.Icc 1 n, k ^ (p - 1)) ≡ n [MOD p]}\n      (sInf {p : ℕ | p.Prime ∧ (n + p).choose p ≡ 1 [MOD p]})\n",
+    "state": "preparing",
+    "target_digest": "b73e49c0c3e2065234dfba62de2aa08dbf23c61758188ec5156f1cc845510094"
+  },
+  "target_id": "proposition"
+}
