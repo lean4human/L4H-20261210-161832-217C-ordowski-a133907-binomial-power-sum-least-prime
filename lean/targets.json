@@ -24,6 +24,30 @@
           "value": "该猜想用幂和同余刻画由二项式系数同余选出的最小素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes n=1 and the prime test admits p=2. The summation interval includes both endpoints.",
+        "correspondence": {
+          "conclusion": "The binomially selected value belongs to the set of primes satisfying the power-sum congruence and is at most every member.",
+          "correspondence": "Unfolding the cited definition a gives the identical natural infimum. The Lean set uses the same inclusive sum, exponent p−1 and right-hand residue n.",
+          "definitions": "The NAME gives the least prime for the binomial coefficient congruence. OFFSET starts the sequence at one. The sum uses every integer k from one through n.",
+          "hypotheses": "The index n is a positive natural number. Both candidate sets impose primality and use the candidate prime as modulus.",
+          "reviewer": "site-review-YlxEIpROBRXphfQhleB6ZGtRA3WJU9GtQdsY9xW18JU",
+          "scope": "The target covers the conjecture in the first sentence for every positive index. The A317358 inequality is its stated consequence, and the comment on the value two gives a special case.",
+          "source_statement": "OEIS A133907, COMMENTS, third comment, first sentence, signed Thomas Ordowski on 29 July 2018. The NAME and OFFSET give the sequence and its domain."
+        },
+        "dependencies": "The frozen target imports Mathlib. The published prior-solution reference records the fixed Trureturing proof of the full target.",
+        "domains": "Indices, summation variables and moduli are natural numbers, with moduli restricted to primes.",
+        "evidence": {
+          "audit_sha256": "5a6ea6780b8a91afda86934ec9d63eb4e5c2504bc601711498596541468d0dfd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4792c790b28fa4036d2d9b655f22b326eb06fde5d06ce320afe5bc218fb7a56"
+        },
+        "nonvacuity": "The pinned proof supplies a prime above n in the binomial set and proves that the infimum belongs to both candidate sets.",
+        "preparer": "site-publication-973be54d15e63b5dcfcabf78eb684c060d5bff28",
+        "reviewer": "site-review-YlxEIpROBRXphfQhleB6ZGtRA3WJU9GtQdsY9xW18JU",
+        "source_sha256": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a",
+        "target_digest": "b73e49c0c3e2065234dfba62de2aa08dbf23c61758188ec5156f1cc845510094"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "973be54d15e63b5dcfcabf78eb684c060d5bff28",
         "sha256": "4f3579d17b979092b5d9c41cc61664ccd36c4ffe658b09ce8cac15c02ca3966a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b73e49c0c3e2065234dfba62de2aa08dbf23c61758188ec5156f1cc845510094"
     }
   }
